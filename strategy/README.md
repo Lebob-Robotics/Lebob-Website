@@ -9,3 +9,9 @@ with the token loaded:
     rm -rf ../../Lebob-Website/strategy && cp -r dist-public ../../Lebob-Website/strategy
 
 then commit and push here.
+
+The Partners tab is locked with the team password and reads `/alliances/data.enc.json`, which lives outside this
+folder so the steps above leave it alone. To refresh it, from scoutingAIP with the Foundry token:
+
+    python3 -m tools.alliances_data AUCMP > /tmp/alliances.json
+    ALLIANCES_PASSWORD='…' node tools/alliances_encrypt.mjs /tmp/alliances.json ../../Lebob-Website/alliances/data.enc.json
